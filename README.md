@@ -9,9 +9,9 @@
 ![Project Screenshot](https://i.imgur.com/B3PIef2.png)
 ![Project Screenshot](https://i.imgur.com/GCDKpZU.png)
 
-An end-to-end data science project that performs a clustering analysis on Indonesia's 34 provinces based on their development and welfare profiles. The results are presented through a fully interactive web dashboard built from scratch.
+An end-to-end data science project that clusters Indonesia's 34 provinces based on their development and welfare profiles. Results are presented through an interactive web dashboard built from scratch.
 
-**[➡️ View Live Dashboard](https://dashboard-klaster-provinsi.vercel.app/)** | **[➡️ Read the Full Analysis on Medium](https://medium.com/@ilham.dicky.darmawan/analisis-clustering-untuk-memahami-profil-pembangunan-34-provinsi-di-indonesia-6ce688427bff)**
+**[View Live Dashboard](https://dashboard-klaster-provinsi.vercel.app/)** | **[Read the Full Paper](https://drive.google.com/file/d/1rJoiu9hM5Oe8wg60ES1baxNwev3Qgs0U/view?usp=sharing)**
 
 ---
 
@@ -28,20 +28,20 @@ An end-to-end data science project that performs a clustering analysis on Indone
 
 ## About The Project
 
-This project aims to segment Indonesia's 34 provinces based on their socio-economic welfare characteristics. Using official statistical data from BPS (Statistics Indonesia) for the 2010-2023 period, this analysis groups provinces into distinct clusters with similar development profiles.
+This project segments Indonesia's 34 provinces based on their socio-economic welfare characteristics. Using official statistics from BPS (Statistics Indonesia) for 2010-2023, it groups provinces into clusters with similar development profiles.
 
-The final output is an interactive web dashboard that allows users to explore each cluster's profile, compare them, and understand the heterogeneity of socio-economic conditions across Indonesia.
+The output is an interactive dashboard where users can explore each cluster's profile, compare clusters, and see how uneven socio-economic conditions are across the country.
 
 ## Key Features
 
-- ✅ **Interactive Choropleth Map:** Colors each province according to its assigned cluster, complete with informative tooltips.
-- ✅ **Dynamic Filtering:** Users can focus the visualization on specific clusters, and the map will highlight the relevant provinces in real-time.
-- ✅ **Comparative Charts:** A variety of charts (Bar, Pie, Line) to compare each cluster's profile and observe data trends over time.
-- ✅ **Fully Responsive Design:** Optimized for various screen sizes, from mobile to desktop.
+- **Interactive choropleth map**: colors each province by its assigned cluster, with tooltips on hover.
+- **Dynamic filtering**: narrow the map down to specific clusters, with matching provinces highlighted in real time.
+- **Comparative charts**: bar, pie, and line charts to compare cluster profiles and track trends over time.
+- **Responsive layout**: works across mobile and desktop screen sizes.
 
 ## Tech Stack
 
-This project combines two main disciplines: Data Analysis and Web Development.
+This project spans two disciplines: data analysis and web development.
 
 | Category | Technologies Used |
 | :--- | :--- |
@@ -50,51 +50,49 @@ This project combines two main disciplines: Data Analysis and Web Development.
 
 ## Analysis Workflow
 
-The dashboard is built upon a solid data analysis workflow as follows:
-1.  **Data Collection & Cleaning:** Merged and cleaned 5 datasets from BPS to handle inconsistencies.
-2.  **Standardization:** Performed data scaling to prepare features for modeling.
-3.  **Optimal Cluster Determination:** Used the **Elbow Method** and **Silhouette Score** to determine that **7 clusters** was the optimal number.
-4.  **K-Means Modeling:** Executed the K-Means algorithm to group the 34 provinces into the 7 identified clusters.
-5.  **Cluster Interpretation:** Analyzed each cluster's profile to assign a descriptive name and meaning.
+1. **Data collection & cleaning**: merged and cleaned 5 datasets from BPS to handle inconsistencies.
+2. **Standardization**: scaled features before modeling.
+3. **Optimal cluster determination**: used the Elbow Method and Silhouette Score, which pointed to 7 clusters.
+4. **K-Means modeling**: grouped the 34 provinces into the 7 identified clusters.
+5. **Cluster interpretation**: analyzed each cluster's profile and assigned a descriptive name.
 
 ## Getting Started
 
-To run this project on your local machine, follow these steps.
+To run this project locally, follow these steps.
 
 ### Prerequisites
 
 - [Node.js](https://nodejs.org/en/) (v18 or later recommended)
-- [Git LFS](https://git-lfs.com) (This project uses Git LFS for handling large map files)
+- [Git LFS](https://git-lfs.com) (this project uses Git LFS for the large map files)
 
 ### Installation
 
-1.  **Clone the repository:**
+1. Clone the repository:
     ```bash
     git clone https://github.com/ilhamdickyd/indonesia-province-clustering
     cd indonesia-province-clustering
     ```
 
-2.  **Pull LFS files:**
-    This command will download the large `.geojson` map file needed for the visualization.
+2. Pull LFS files (downloads the large `.geojson` map file needed for the visualization):
     ```bash
     git lfs pull
     ```
 
-3.  **Install dependencies:**
+3. Install dependencies:
     ```bash
     npm install
     ```
 
-4.  **Run the development server:**
+4. Run the development server:
     ```bash
     npm run dev
     ```
 
-5.  Open [http://localhost:3000](http://localhost:3000) in your browser to see the result.
+5. Open [http://localhost:3000](http://localhost:3000) in your browser.
 
 ## Results & Findings
 
-The analysis successfully identified **7 unique provincial profiles**, ranging from the **'Advanced Economic Hub'** (DKI Jakarta), which has the highest economic resilience, and the **'Stable Middle'** profile, which includes the majority of provinces, down to the **'Vulnerable Cluster'** (e.g., Papua, NTT), which exhibits the lowest welfare levels and is most susceptible to economic shocks.
+The analysis identified 7 distinct provincial profiles, ranging from the "Leading Economic Center" (DKI Jakarta), with the strongest economic standing, through a "Stable Middle" profile covering most provinces, down to a "Vulnerable" cluster (Papua, West Papua, East Nusa Tenggara) with the lowest welfare levels and the highest exposure to economic shocks.
 
 ---
 
