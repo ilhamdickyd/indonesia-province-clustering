@@ -105,8 +105,6 @@ Start from **Tahap 2**, which reads the merged data in `public/data/data_provins
 
 The Silhouette Score peaks at 3 clusters (0.474). Maluku sits close to the edge between clusters 1 and 2.
 
-**Correction, December 2026.** The first version used 7 clusters. The missing 2010-2012 values for Kalimantan Utara had been counted as zeros, which pushed the province into a cluster of its own.
-
 **Map file.** The original province boundaries were 170 MB. `peta_indonesia.geojson` is a simplified version (about 200 m tolerance, 1.9 MB), so the dashboard opens quickly. The original is still in the git history.
 
 ---
