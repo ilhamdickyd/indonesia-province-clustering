@@ -84,6 +84,17 @@ To run this project locally, follow these steps.
 
 4. Open [http://localhost:3000](http://localhost:3000) in your browser.
 
+### Running the analysis
+
+The notebook `analysisCode.ipynb` runs from the repository folder with Python 3:
+
+```bash
+pip install -r requirements.txt
+jupyter notebook analysisCode.ipynb
+```
+
+Start from **Tahap 2**, which reads the merged data in `public/data/data_provinsi_gabungan.csv`. Tahap 1 merges the raw BPS files, which are not included here, so those three cells only show their original output.
+
 ## Results & Findings
 
 | Cluster | Provinces | Poverty (%) | Expenditure (million Rp) | HDI |
