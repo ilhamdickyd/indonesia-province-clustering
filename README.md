@@ -11,7 +11,7 @@
 
 An end-to-end data science project that clusters Indonesia's 34 provinces based on their development and welfare profiles. Results are presented through an interactive web dashboard built from scratch.
 
-**[View Live Dashboard](https://dashboard-klaster-provinsi.vercel.app/)** | **[Read the Full Paper](https://portfolio-ilham.vercel.app/files/reports/Indonesia_Welfare_Clustering_Report.pdf)**
+**[View Live Dashboard](https://indonesia-province-clustering.vercel.app/)** | **[Read the Full Paper](https://portfolio-ilham.vercel.app/files/reports/Indonesia_Welfare_Clustering_Report.pdf)**
 
 ---
 
