@@ -29,7 +29,6 @@ import {
 import { ScaleLoader } from "react-spinners";
 import Papa from "papaparse";
 
-// Warna untuk 3 klaster
 const PALET_WARNA = ["#3b82f6", "#10b981", "#f97316"];
 const getColor = (k) => PALET_WARNA[k] || "#6b7280";
 
@@ -42,7 +41,6 @@ const rataRata = (rows, kolom) => {
   return nilai.reduce((acc, v) => acc + v, 0) / nilai.length;
 };
 
-// Dynamic import Map
 const Map = dynamic(() => import("@/components/Map"), {
   ssr: false,
   loading: () => (
@@ -69,7 +67,6 @@ export default function DashboardPage() {
       fetch("/data/data_provinsi_gabungan.csv").then((res) => res.text()),
     ])
       .then(([dataKlaster, dataProfil, dataGeo, dataGabunganCsv]) => {
-        // Mengolah data profil klaster
         const profilArray = Object.entries(dataProfil).map(
           ([klaster, values]) => ({
             klaster: `Klaster ${klaster}`,
@@ -79,7 +76,7 @@ export default function DashboardPage() {
         );
         setProfilKlaster(profilArray);
 
-        // Nomor klaster di peta selalu diambil dari klaster_provinsi.json
+        // Nomor klaster di peta diambil dari klaster_provinsi.json
         const klasterProvinsi = Object.fromEntries(
           dataKlaster.map((p) => [p.nama_provinsi, p.klaster])
         );
@@ -90,7 +87,6 @@ export default function DashboardPage() {
         });
         setGeojsonData(dataGeo);
 
-        // Mengolah data Pie Chart
         const pieDataArray = profilArray.map((item) => ({
           name: item.klaster,
           value: dataKlaster.filter((p) => p.klaster === item.klasterNum)
@@ -99,13 +95,12 @@ export default function DashboardPage() {
         }));
         setPieData(pieDataArray);
 
-        // Mengolah data CSV
         const parsedData = Papa.parse(dataGabunganCsv, {
           header: true,
           dynamicTyping: true,
         }).data.filter((row) => row.nama_provinsi);
 
-        // Kalkulasi untuk Kartu Statistik (rata-rata dari rata-rata tiap provinsi)
+        // Kartu statistik: tiap provinsi dirata-ratakan dulu, supaya bobotnya sama
         const rowsByProvinsi = {};
         parsedData.forEach((row) => {
           (rowsByProvinsi[row.nama_provinsi] ||= []).push(row);
@@ -117,14 +112,13 @@ export default function DashboardPage() {
         }));
         if (rataProvinsi.length > 0) {
           setOverallStats({
-            totalProvinsi: 34, // Dari data klaster
+            totalProvinsi: rataProvinsi.length,
             avgIPM: rataRata(rataProvinsi, "ipm"),
             avgKemiskinan: rataRata(rataProvinsi, "kemiskinan"),
             avgPengeluaran: rataRata(rataProvinsi, "pengeluaran"),
           });
         }
 
-        // Kalkulasi data tren (rata-rata 34 provinsi per tahun)
         const groupByYear = {};
         parsedData.forEach((row) => {
           (groupByYear[row.tahun] ||= []).push(row);
@@ -182,7 +176,6 @@ export default function DashboardPage() {
           </p>
         </header>
 
-        {/* Stats Cards */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
           <StatCard
             icon={<MapPin className="w-8 h-8 text-blue-600" />}
@@ -206,7 +199,6 @@ export default function DashboardPage() {
           />
         </div>
 
-        {/* Filter */}
         <div className="bg-white p-4 rounded-xl shadow-sm mb-8">
           <div className="flex items-center gap-2 mb-3">
             <Filter className="w-5 h-5 text-slate-600" />
@@ -232,7 +224,6 @@ export default function DashboardPage() {
           </div>
         </div>
 
-        {/* Main Content Grid */}
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-8">
           <div className="lg:col-span-2 bg-white p-4 sm:p-6 rounded-xl shadow-sm">
             <h2 className="text-xl font-bold text-slate-800 mb-4">
@@ -366,7 +357,6 @@ export default function DashboardPage() {
   );
 }
 
-// Helper components
 const StatCard = ({ icon, title, value }) => (
   <div className="bg-white p-5 rounded-xl shadow-sm flex items-center justify-between">
     <div>
