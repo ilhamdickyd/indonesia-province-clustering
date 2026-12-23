@@ -36,7 +36,7 @@ const getColor = (k) => PALET_WARNA[k] || "#6b7280";
 // Nama provinsi di file peta yang berbeda dengan nama di data klaster
 const NAMA_PETA = { "DAERAH ISTIMEWA YOGYAKARTA": "DI YOGYAKARTA" };
 
-// Rata-rata tanpa sel kosong (Kalimantan Utara belum punya data 2010-2012)
+// Rata-rata tanpa sel kosong (data Kalimantan Utara baru mulai 2013 dan 2015)
 const rataRata = (rows, kolom) => {
   const nilai = rows.map((row) => row[kolom]).filter((v) => v != null);
   return nilai.reduce((acc, v) => acc + v, 0) / nilai.length;
@@ -105,18 +105,26 @@ export default function DashboardPage() {
           dynamicTyping: true,
         }).data.filter((row) => row.nama_provinsi);
 
-        // Kalkulasi untuk Kartu Statistik (rata-rata seluruh periode)
-        const totalRows = parsedData.length;
-        if (totalRows > 0) {
+        // Kalkulasi untuk Kartu Statistik (rata-rata dari rata-rata tiap provinsi)
+        const rowsByProvinsi = {};
+        parsedData.forEach((row) => {
+          (rowsByProvinsi[row.nama_provinsi] ||= []).push(row);
+        });
+        const rataProvinsi = Object.values(rowsByProvinsi).map((rows) => ({
+          ipm: rataRata(rows, "ipm"),
+          kemiskinan: rataRata(rows, "kemiskinan"),
+          pengeluaran: rataRata(rows, "pengeluaran"),
+        }));
+        if (rataProvinsi.length > 0) {
           setOverallStats({
             totalProvinsi: 34, // Dari data klaster
-            avgIPM: rataRata(parsedData, "ipm"),
-            avgKemiskinan: rataRata(parsedData, "kemiskinan"),
-            avgPengeluaran: rataRata(parsedData, "pengeluaran"),
+            avgIPM: rataRata(rataProvinsi, "ipm"),
+            avgKemiskinan: rataRata(rataProvinsi, "kemiskinan"),
+            avgPengeluaran: rataRata(rataProvinsi, "pengeluaran"),
           });
         }
 
-        // Kalkulasi data tren (rata-rata nasional per tahun)
+        // Kalkulasi data tren (rata-rata 34 provinsi per tahun)
         const groupByYear = {};
         parsedData.forEach((row) => {
           (groupByYear[row.tahun] ||= []).push(row);
@@ -318,7 +326,7 @@ export default function DashboardPage() {
           </div>
           <div className="bg-white p-6 rounded-xl shadow-sm">
             <h3 className="text-xl font-bold text-slate-800 mb-4 flex items-center gap-2">
-              <TrendingUp className="w-5 h-5" /> Tren Nasional (2010-2023)
+              <TrendingUp className="w-5 h-5" /> Tren Rata-rata Provinsi (2010-2023)
             </h3>
             <ResponsiveContainer width="100%" height={350}>
               <LineChart data={trendData}>

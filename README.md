@@ -50,7 +50,7 @@ This project spans two disciplines: data analysis and web development.
 
 ## Analysis Workflow
 
-1. **Data collection & cleaning**: merged and cleaned 5 datasets from BPS to handle inconsistencies. Kalimantan Utara has no HDI, expenditure, or schooling data for 2010-2012, so those years are left empty.
+1. **Data collection & cleaning**: merged and cleaned 5 datasets from BPS to handle inconsistencies. Poverty uses the March figure of every year, HDI uses the BPS series based on the 2010 census, and Papua and Papua Barat follow the boundaries before the 2022 split. Kalimantan Utara has no HDI, expenditure, or schooling data before 2013 and no poverty data before 2015, so those years are left empty.
 2. **Standardization**: scaled features before modeling.
 3. **Optimal cluster determination**: used the Elbow Method to narrow the range to 3 or 4, then the Silhouette Score, which peaks at 3 clusters.
 4. **K-Means modeling**: grouped the 34 provinces into 3 clusters.
@@ -99,11 +99,13 @@ Start from **Tahap 2**, which reads the merged data in `public/data/data_provins
 
 | Cluster | Provinces | Poverty (%) | Expenditure (million Rp) | HDI |
 | :--- | :--- | ---: | ---: | ---: |
-| 0 | Bali, DI Yogyakarta, DKI Jakarta, Kalimantan Timur, Kepulauan Riau | 6.94 | 13.87 | 76.15 |
-| 1 | The other 26 provinces | 10.71 | 9.82 | 68.89 |
-| 2 | Nusa Tenggara Timur, Papua, Papua Barat | 24.73 | 7.17 | 61.54 |
+| 0 | Bali, DI Yogyakarta, DKI Jakarta, Kalimantan Timur, Kepulauan Riau | 6.95 | 13.87 | 76.15 |
+| 1 | The other 26 provinces | 10.79 | 9.82 | 68.89 |
+| 2 | Nusa Tenggara Timur, Papua, Papua Barat | 25.19 | 7.17 | 61.54 |
 
-The Silhouette Score peaks at 3 clusters (0.474). Maluku sits close to the edge between clusters 1 and 2.
+The Silhouette Score peaks at 3 clusters (0.474). Values are simple averages of the provinces, so they differ from the population-weighted national figures published by BPS.
+
+**How stable the result is.** Across 200 runs with different starting points, the five provinces in cluster 0 always stay together, and so do the three in cluster 2. The provinces that move are the ones near the edge, mainly Maluku, which joins cluster 2 in 125 runs. HDI already includes expenditure, so the two indicators overlap. Without expenditure, cluster 2 stays the same but the line between clusters 0 and 1 moves.
 
 **Map file.** The original province boundaries were 170 MB. `peta_indonesia.geojson` is a simplified version (about 200 m tolerance, 1.9 MB), so the dashboard opens quickly. The original is still in the git history.
 
