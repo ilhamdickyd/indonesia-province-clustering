@@ -63,7 +63,6 @@ To run this project locally, follow these steps.
 ### Prerequisites
 
 - [Node.js](https://nodejs.org/en/) (v18 or later recommended)
-- [Git LFS](https://git-lfs.com) (this project uses Git LFS for the large map files)
 
 ### Installation
 
@@ -73,22 +72,17 @@ To run this project locally, follow these steps.
     cd indonesia-province-clustering
     ```
 
-2. Pull LFS files (downloads the large `.geojson` map file needed for the visualization):
-    ```bash
-    git lfs pull
-    ```
-
-3. Install dependencies:
+2. Install dependencies:
     ```bash
     npm install
     ```
 
-4. Run the development server:
+3. Run the development server:
     ```bash
     npm run dev
     ```
 
-5. Open [http://localhost:3000](http://localhost:3000) in your browser.
+4. Open [http://localhost:3000](http://localhost:3000) in your browser.
 
 ## Results & Findings
 
@@ -100,7 +94,9 @@ To run this project locally, follow these steps.
 
 The Silhouette Score peaks at 3 clusters (0.474). Maluku sits close to the edge between clusters 1 and 2.
 
-**Correction, December 2026.** The first version used 7 clusters. The missing 2010-2012 values for Kalimantan Utara had been counted as zeros, which pushed the province into a cluster of its own. The `klaster` field inside `peta_indonesia.geojson` still holds the old numbers and is not used; the dashboard reads `klaster_provinsi.json`.
+**Correction, December 2026.** The first version used 7 clusters. The missing 2010-2012 values for Kalimantan Utara had been counted as zeros, which pushed the province into a cluster of its own.
+
+**Map file.** The original province boundaries were 170 MB. `peta_indonesia.geojson` is a simplified version (about 200 m tolerance, 1.9 MB), so the dashboard opens quickly. The original is still in the git history.
 
 ---
 
