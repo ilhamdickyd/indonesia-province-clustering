@@ -11,7 +11,7 @@
 
 An end-to-end data science project that clusters Indonesia's 34 provinces based on their development and welfare profiles. Results are presented through an interactive web dashboard built from scratch.
 
-**[View Live Dashboard](https://dashboard-klaster-provinsi.vercel.app/)** | **[Read the Full Paper](https://drive.google.com/file/d/1rJoiu9hM5Oe8wg60ES1baxNwev3Qgs0U/view?usp=sharing)**
+**[View Live Dashboard](https://dashboard-klaster-provinsi.vercel.app/)** | **[Read the Full Paper](https://portfolio-ilham.vercel.app/files/reports/Indonesia_Welfare_Clustering_Report.pdf)**
 
 ---
 
@@ -52,7 +52,7 @@ This project spans two disciplines: data analysis and web development.
 
 1. **Data collection & cleaning**: merged and cleaned 5 datasets from BPS to handle inconsistencies. Kalimantan Utara has no HDI, expenditure, or schooling data for 2010-2012, so those years are left empty.
 2. **Standardization**: scaled features before modeling.
-3. **Optimal cluster determination**: used the Elbow Method and Silhouette Score, which both point to 3 clusters.
+3. **Optimal cluster determination**: used the Elbow Method to narrow the range to 3 or 4, then the Silhouette Score, which peaks at 3 clusters.
 4. **K-Means modeling**: grouped the 34 provinces into 3 clusters.
 5. **Cluster interpretation**: analyzed each cluster's profile.
 
@@ -100,7 +100,7 @@ To run this project locally, follow these steps.
 
 The Silhouette Score peaks at 3 clusters (0.474). Maluku sits close to the edge between clusters 1 and 2.
 
-**Correction, December 2026.** The first version, including the paper, used 7 clusters. The missing 2010-2012 values for Kalimantan Utara had been counted as zeros, which pushed the province into a cluster of its own. The `klaster` field inside `peta_indonesia.geojson` still holds the old numbers and is not used; the dashboard reads `klaster_provinsi.json`.
+**Correction, December 2026.** The first version used 7 clusters. The missing 2010-2012 values for Kalimantan Utara had been counted as zeros, which pushed the province into a cluster of its own. The `klaster` field inside `peta_indonesia.geojson` still holds the old numbers and is not used; the dashboard reads `klaster_provinsi.json`.
 
 ---
 
