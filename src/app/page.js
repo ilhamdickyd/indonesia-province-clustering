@@ -29,17 +29,18 @@ import {
 import { ScaleLoader } from "react-spinners";
 import Papa from "papaparse";
 
-// Warna untuk 7 Klaster
-const PALET_WARNA = [
-  "#3b82f6",
-  "#10b981",
-  "#f97316",
-  "#8b5cf6",
-  "#ef4444",
-  "#06b6d4",
-  "#facc15",
-];
+// Warna untuk 3 klaster
+const PALET_WARNA = ["#3b82f6", "#10b981", "#f97316"];
 const getColor = (k) => PALET_WARNA[k] || "#6b7280";
+
+// Nama provinsi di file peta yang berbeda dengan nama di data klaster
+const NAMA_PETA = { "DAERAH ISTIMEWA YOGYAKARTA": "DI YOGYAKARTA" };
+
+// Rata-rata tanpa sel kosong (Kalimantan Utara belum punya data 2010-2012)
+const rataRata = (rows, kolom) => {
+  const nilai = rows.map((row) => row[kolom]).filter((v) => v != null);
+  return nilai.reduce((acc, v) => acc + v, 0) / nilai.length;
+};
 
 // Dynamic import Map
 const Map = dynamic(() => import("@/components/Map"), {
@@ -77,6 +78,16 @@ export default function DashboardPage() {
           })
         );
         setProfilKlaster(profilArray);
+
+        // Nomor klaster di peta selalu diambil dari klaster_provinsi.json
+        const klasterProvinsi = Object.fromEntries(
+          dataKlaster.map((p) => [p.nama_provinsi, p.klaster])
+        );
+        dataGeo.features.forEach(({ properties }) => {
+          const nama = NAMA_PETA[properties.nama_provinsi];
+          properties.klaster =
+            klasterProvinsi[nama || properties.nama_provinsi];
+        });
         setGeojsonData(dataGeo);
 
         // Mengolah data Pie Chart
@@ -99,36 +110,24 @@ export default function DashboardPage() {
         if (totalRows > 0) {
           setOverallStats({
             totalProvinsi: 34, // Dari data klaster
-            avgIPM:
-              parsedData.reduce((acc, row) => acc + row.ipm, 0) / totalRows,
-            avgKemiskinan:
-              parsedData.reduce((acc, row) => acc + row.kemiskinan, 0) /
-              totalRows,
-            avgPengeluaran:
-              parsedData.reduce((acc, row) => acc + row.pengeluaran, 0) /
-              totalRows,
+            avgIPM: rataRata(parsedData, "ipm"),
+            avgKemiskinan: rataRata(parsedData, "kemiskinan"),
+            avgPengeluaran: rataRata(parsedData, "pengeluaran"),
           });
         }
 
         // Kalkulasi data tren (rata-rata nasional per tahun)
-        const groupByYear = parsedData.reduce((acc, row) => {
-          const year = row.tahun;
-          if (!acc[year]) {
-            acc[year] = { kemiskinan: 0, pengeluaran: 0, ipm: 0, count: 0 };
-          }
-          acc[year].kemiskinan += row.kemiskinan;
-          acc[year].pengeluaran += row.pengeluaran;
-          acc[year].ipm += row.ipm;
-          acc[year].count++;
-          return acc;
-        }, {});
+        const groupByYear = {};
+        parsedData.forEach((row) => {
+          (groupByYear[row.tahun] ||= []).push(row);
+        });
 
         const trendDataArray = Object.entries(groupByYear)
-          .map(([year, values]) => ({
+          .map(([year, rows]) => ({
             tahun: parseInt(year),
-            kemiskinan: values.kemiskinan / values.count,
-            pengeluaran: values.pengeluaran / values.count,
-            ipm: values.ipm / values.count,
+            kemiskinan: rataRata(rows, "kemiskinan"),
+            pengeluaran: rataRata(rows, "pengeluaran"),
+            ipm: rataRata(rows, "ipm"),
           }))
           .sort((a, b) => a.tahun - b.tahun);
         setTrendData(trendDataArray);

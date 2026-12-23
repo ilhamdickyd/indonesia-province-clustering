@@ -1,11 +1,11 @@
 [
     {
         "nama_provinsi":"ACEH",
-        "klaster":4
+        "klaster":1
     },
     {
         "nama_provinsi":"BALI",
-        "klaster":6
+        "klaster":0
     },
     {
         "nama_provinsi":"BANTEN",
@@ -13,19 +13,19 @@
     },
     {
         "nama_provinsi":"BENGKULU",
-        "klaster":4
+        "klaster":1
     },
     {
         "nama_provinsi":"DI YOGYAKARTA",
-        "klaster":6
+        "klaster":0
     },
     {
         "nama_provinsi":"DKI JAKARTA",
-        "klaster":3
+        "klaster":0
     },
     {
         "nama_provinsi":"GORONTALO",
-        "klaster":4
+        "klaster":1
     },
     {
         "nama_provinsi":"JAMBI",
@@ -37,7 +37,7 @@
     },
     {
         "nama_provinsi":"JAWA TENGAH",
-        "klaster":4
+        "klaster":1
     },
     {
         "nama_provinsi":"JAWA TIMUR",
@@ -45,7 +45,7 @@
     },
     {
         "nama_provinsi":"KALIMANTAN BARAT",
-        "klaster":0
+        "klaster":1
     },
     {
         "nama_provinsi":"KALIMANTAN SELATAN",
@@ -57,11 +57,11 @@
     },
     {
         "nama_provinsi":"KALIMANTAN TIMUR",
-        "klaster":6
+        "klaster":0
     },
     {
         "nama_provinsi":"KALIMANTAN UTARA",
-        "klaster":5
+        "klaster":1
     },
     {
         "nama_provinsi":"KEPULAUAN BANGKA BELITUNG",
@@ -69,23 +69,23 @@
     },
     {
         "nama_provinsi":"KEPULAUAN RIAU",
-        "klaster":6
-    },
-    {
-        "nama_provinsi":"LAMPUNG",
-        "klaster":4
-    },
-    {
-        "nama_provinsi":"MALUKU",
-        "klaster":4
-    },
-    {
-        "nama_provinsi":"MALUKU UTARA",
         "klaster":0
     },
     {
+        "nama_provinsi":"LAMPUNG",
+        "klaster":1
+    },
+    {
+        "nama_provinsi":"MALUKU",
+        "klaster":1
+    },
+    {
+        "nama_provinsi":"MALUKU UTARA",
+        "klaster":1
+    },
+    {
         "nama_provinsi":"NUSA TENGGARA BARAT",
-        "klaster":4
+        "klaster":1
     },
     {
         "nama_provinsi":"NUSA TENGGARA TIMUR",
@@ -105,7 +105,7 @@
     },
     {
         "nama_provinsi":"SULAWESI BARAT",
-        "klaster":0
+        "klaster":1
     },
     {
         "nama_provinsi":"SULAWESI SELATAN",
@@ -113,11 +113,11 @@
     },
     {
         "nama_provinsi":"SULAWESI TENGAH",
-        "klaster":4
+        "klaster":1
     },
     {
         "nama_provinsi":"SULAWESI TENGGARA",
-        "klaster":4
+        "klaster":1
     },
     {
         "nama_provinsi":"SULAWESI UTARA",
@@ -129,7 +129,7 @@
     },
     {
         "nama_provinsi":"SUMATERA SELATAN",
-        "klaster":4
+        "klaster":1
     },
     {
         "nama_provinsi":"SUMATERA UTARA",
