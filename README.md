@@ -61,4 +61,4 @@ Start from Tahap 2. Tahap 1 merges the raw BPS files, which aren't included here
 
 ## Contact
 
-Ilham Dicky Darmawan, [ilham.dicky.darmawan@gmail.com](mailto:ilham.dicky.darmawan@gmail.com), [LinkedIn](https://www.linkedin.com/in/ilham-dicky-darmawan)
+Ilham Dicky Darmawan, [ilham.dicky.darmawan@gmail.com](mailto:ilham.dicky.darmawan@gmail.com), [LinkedIn](https://www.linkedin.com/in/ilhamdickyd)
